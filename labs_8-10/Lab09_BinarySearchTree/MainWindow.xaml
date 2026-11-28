@@ -1,0 +1,15 @@
+<Window x:Class="BinarySearchTree.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="clr-namespace:BinarySearchTree.ViewModels" Title="ЛР 09 · Двійкове дерево пошуку" Width="1040" Height="745">
+  <DockPanel Margin="24"><StackPanel DockPanel.Dock="Top"><TextBlock Text="Реєстр обладнання · BST" FontSize="27" FontWeight="Bold" Foreground="#162B49"/><TextBlock Text="Власне дерево, рекурсія, три обходи, видалення вузлів" Foreground="#52627A" Margin="0,4,0,15"/>
+    <TextBlock Text="Інвентарні номери (1..999999, через кому або пробіл)"/><TextBox Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}"/>
+    <WrapPanel Margin="0,8,0,6"><Button Content="Додати" Command="{Binding AddCommand}"/><Button Content="Знайти один" Command="{Binding FindCommand}"/><Button Content="Видалити один" Command="{Binding DeleteCommand}"/><Button Content="Очистити" Command="{Binding ClearCommand}"/><Button Content="Демо 50, 30, 70..." Command="{Binding DemoCommand}"/></WrapPanel>
+    <TextBlock Text="{Binding Statistics}" FontWeight="Bold" Foreground="#22598F" Margin="4,6"/><TextBlock Text="{Binding Status}" TextWrapping="Wrap" Margin="4,0,4,15"/>
+  </StackPanel>
+  <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="0.85*"/><ColumnDefinition Width="1.5*"/></Grid.ColumnDefinitions>
+    <GroupBox Header="Структура дерева" Grid.Column="0" Margin="3"><TreeView ItemsSource="{Binding Roots}" Padding="10" FontSize="17"><TreeView.Resources><HierarchicalDataTemplate DataType="{x:Type vm:TreeItem}" ItemsSource="{Binding Children}"><TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#22598F"/></HierarchicalDataTemplate></TreeView.Resources></TreeView></GroupBox>
+    <StackPanel Grid.Column="1" Margin="14,0,0,0"><TextBlock Text="Inorder (за зростанням)" FontWeight="Bold"/><TextBox Text="{Binding Inorder}" IsReadOnly="True" TextWrapping="Wrap" MinHeight="70"/>
+      <TextBlock Text="Preorder" FontWeight="Bold" Margin="0,12,0,0"/><TextBox Text="{Binding Preorder}" IsReadOnly="True" TextWrapping="Wrap" MinHeight="70"/>
+      <TextBlock Text="Postorder" FontWeight="Bold" Margin="0,12,0,0"/><TextBox Text="{Binding Postorder}" IsReadOnly="True" TextWrapping="Wrap" MinHeight="70"/>
+      <Border Background="White" Padding="15" Margin="0,20,0,0" CornerRadius="10"><TextBlock Text="Після видалення структура автоматично перебудовується. Для вузла з двома нащадками використовується наступник із правого піддерева." TextWrapping="Wrap" Foreground="#52627A"/></Border>
+    </StackPanel>
+  </Grid></DockPanel>
+</Window>

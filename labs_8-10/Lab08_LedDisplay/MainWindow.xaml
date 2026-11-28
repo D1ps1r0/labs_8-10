@@ -1,0 +1,19 @@
+<Window x:Class="LedDisplay.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:LedDisplay.Controls" Title="ЛР 08 · LED-рядок" Height="770" Width="1030">
+  <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24">
+    <TextBlock Text="LED-рядок 64×10" FontWeight="Bold" FontSize="28" Foreground="#162B49"/>
+    <TextBlock Text="Побітове кодування шрифту 8×10 · циклічний зсув · DispatcherTimer" Foreground="#52627A" Margin="0,4,0,20"/>
+    <Border Background="#0D182A" CornerRadius="14" Padding="15" Margin="0,0,0,15"><controls:LedMatrixControl Pixels="{Binding Pixels}" Height="130" HorizontalAlignment="Stretch"/></Border>
+    <WrapPanel><StackPanel Width="420"><TextBlock Text="Рухомий текст (A–Z, 0–9)"/><TextBox Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}"/></StackPanel><StackPanel Width="160"><TextBlock Text="Крок, мс"/><TextBox Text="{Binding SpeedText}"/></StackPanel><Button Content="Старт" Command="{Binding StartCommand}"/><Button Content="Стоп" Command="{Binding StopCommand}"/></WrapPanel>
+    <TextBlock Text="Редактор одного символу: натисніть піксель, щоб змінити його" FontWeight="SemiBold" FontSize="17" Margin="0,25,0,12"/>
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="330"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <ItemsControl Grid.Column="0" ItemsSource="{Binding EditorCells}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="8" Rows="10"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate><DataTemplate><Button Command="{Binding DataContext.ToggleCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" CommandParameter="{Binding}" Width="34" Height="30" Padding="0" Margin="1">
+          <Button.Style><Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#D7E2EC"/><Style.Triggers><DataTrigger Binding="{Binding IsOn}" Value="True"><Setter Property="Background" Value="#2BBF70"/></DataTrigger></Style.Triggers></Style></Button.Style>
+        </Button></DataTemplate></ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <StackPanel Grid.Column="1" Margin="20,0,0,0"><TextBlock Text="HEX-представлення (10 байтів)"/><TextBox Text="{Binding HexText, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" FontSize="15" TextWrapping="Wrap"/><WrapPanel><Button Content="Імпортувати HEX" Command="{Binding ImportCommand}"/><Button Content="Відновити A" Command="{Binding ResetCommand}"/></WrapPanel>
+        <TextBlock Text="D7 відповідає крайньому лівому пікселю, D0 — крайньому правому." TextWrapping="Wrap" Margin="4,15" Foreground="#52627A"/></StackPanel>
+    </Grid>
+    <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Foreground="#22598F" FontWeight="SemiBold" Margin="0,16"/>
+  </StackPanel></ScrollViewer>
+</Window>
